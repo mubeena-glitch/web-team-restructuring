@@ -1,0 +1,1818 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Web Team Restructuring - Strategic Presentation">
+    <title>Web Team Restructuring | NEXA Strategic Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #f9fafb 0%, #E9DDFF 100%);
+            line-height: 1.6;
+            color: #1f2937;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #9354FF 0%, #7030CC 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(147, 84, 255, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .logo-container {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 40px;
+            width: auto;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .header h1 { 
+            font-size: 2rem; 
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .header p { 
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 2rem; 
+        }
+        
+        .nav {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(147, 84, 255, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        
+        .nav-btn {
+            background: #E9DDFF;
+            border: 2px solid #E9DDFF;
+            color: #9354FF;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .nav-btn:hover { 
+            background: #d4c5f9;
+            border-color: #9354FF;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn.active { 
+            background: #9354FF; 
+            color: white; 
+            border-color: #9354FF; 
+        }
+        
+        .section { display: none; }
+        .section.active { display: block; }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(147, 84, 255, 0.1);
+            text-align: center;
+            border: 2px solid #E9DDFF;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #9354FF, #E9DDFF);
+        }
+        
+        .hero-stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(147, 84, 255, 0.2);
+        }
+        
+        .hero-stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero-stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #9354FF;
+            margin: 0.5rem 0;
+        }
+        
+        .hero-stat-label {
+            font-size: 0.9rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        .hero-stat-sublabel {
+            font-size: 0.8rem;
+            color: #9ca3af;
+            margin-top: 0.25rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(147, 84, 255, 0.08);
+            border: 1px solid #E9DDFF;
+        }
+        
+        .card h2 { 
+            font-size: 1.75rem; 
+            margin-bottom: 1rem; 
+            color: #9354FF;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card h3 { 
+            font-size: 1.25rem; 
+            margin: 1.5rem 0 1rem 0; 
+            color: #374151;
+            font-weight: 600;
+        }
+        
+        .stats { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+            gap: 1.5rem; 
+            margin: 2rem 0; 
+        }
+        
+        .stat {
+            background: linear-gradient(135deg, #E9DDFF 0%, #fff 100%);
+            border: 2px solid #E9DDFF;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .stat:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(147, 84, 255, 0.15);
+        }
+        
+        .stat-value { 
+            font-size: 2.5rem; 
+            font-weight: 700; 
+            color: #9354FF; 
+            margin: 0.5rem 0; 
+        }
+        
+        .stat-label { 
+            font-size: 0.875rem; 
+            color: #6b7280; 
+            text-transform: uppercase; 
+            letter-spacing: 0.05em;
+            font-weight: 500;
+        }
+        
+        .stat-subtext {
+            font-size: 0.875rem;
+            color: #9ca3af;
+            margin-top: 0.5rem;
+            font-weight: 300;
+        }
+        
+        .grid-2 { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 2rem; 
+            margin: 2rem 0;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(147, 84, 255, 0.08);
+            margin: 1rem 0;
+            border: 1px solid #E9DDFF;
+        }
+        
+        .chart-container h3 {
+            color: #9354FF;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+        }
+        
+        .team-member-card {
+            background: linear-gradient(135deg, #fff 0%, #E9DDFF 100%);
+            border: 2px solid #9354FF;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            transition: all 0.3s;
+        }
+        
+        .team-member-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(147, 84, 255, 0.2);
+        }
+        
+        .team-member-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .team-member-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9354FF, #7030CC);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        
+        .team-member-info {
+            flex: 1;
+        }
+        
+        .team-member-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1f2937;
+        }
+        
+        .team-member-role {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+        
+        .team-member-cost {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #9354FF;
+        }
+        
+        .team-box {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .team-box.current { 
+            background: linear-gradient(135deg, #fef2f2 0%, #fff 100%);
+            border-color: #fca5a5; 
+        }
+        
+        .team-box.proposed { 
+            background: linear-gradient(135deg, #E9DDFF 0%, #fff 100%);
+            border-color: #9354FF; 
+        }
+        
+        .member {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            padding: 0.75rem;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.95rem;
+        }
+        
+        .member:last-child { border-bottom: none; }
+        
+        .member-name {
+            font-weight: 500;
+        }
+        
+        .member-role {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+            font-weight: 300;
+        }
+        
+        .member-cost {
+            font-weight: 600;
+            color: #9354FF;
+            white-space: nowrap;
+        }
+        
+        .total {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            color: white;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .total .amount { font-size: 1.5rem; font-weight: 700; }
+        
+        .info-box {
+            background: linear-gradient(135deg, #E9DDFF 0%, #fff 100%);
+            border-left: 4px solid #9354FF;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+        
+        .info-box h4 {
+            color: #7030CC;
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .info-box p {
+            color: #1f2937;
+            line-height: 1.7;
+        }
+        
+        .info-box ul {
+            margin-left: 1.5rem;
+            margin-top: 0.75rem;
+            color: #1f2937;
+        }
+        
+        .info-box li {
+            margin: 0.5rem 0;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #fffbeb 0%, #fff 100%);
+            border-left: 4px solid #f59e0b;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+        
+        .warning-box h4 {
+            color: #92400e;
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .success-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #fff 100%);
+            border-left: 4px solid #10b981;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+        
+        .success-box h4 {
+            color: #065f46;
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .problem-card {
+            background: white;
+            border: 2px solid #fca5a5;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #ef4444;
+        }
+        
+        .problem-number {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fca5a5, #ef4444);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        
+        .problem-card h4 {
+            color: #991b1b;
+            margin-bottom: 0.75rem;
+            font-size: 1.15rem;
+            font-weight: 600;
+            padding-right: 50px;
+        }
+        
+        .problem-card p {
+            color: #7f1d1d;
+            line-height: 1.7;
+        }
+        
+        .problem-card ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+            color: #7f1d1d;
+        }
+        
+        .risk-item {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            background: white;
+            transition: all 0.3s;
+        }
+        
+        .risk-item:hover {
+            box-shadow: 0 4px 12px rgba(147, 84, 255, 0.1);
+        }
+        
+        .risk-item.high {
+            border-color: #fca5a5;
+            background: linear-gradient(135deg, #fef2f2 0%, #fff 100%);
+        }
+        
+        .risk-item.medium {
+            border-color: #fcd34d;
+            background: linear-gradient(135deg, #fffbeb 0%, #fff 100%);
+        }
+        
+        .risk-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+        
+        .risk-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .risk-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .risk-badge.high {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .risk-badge.medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .risk-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+        
+        .risk-description {
+            color: #4b5563;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .mitigation-section {
+            background: linear-gradient(135deg, #f9fafb 0%, #fff 100%);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .mitigation-section h5 {
+            color: #065f46;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .mitigation-section ul {
+            margin-left: 1.5rem;
+        }
+        
+        .mitigation-section li {
+            margin: 0.5rem 0;
+            color: #374151;
+        }
+        
+        .faq-item {
+            background: white;
+            border: 2px solid #E9DDFF;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            transition: all 0.3s;
+        }
+        
+        .faq-item:hover {
+            border-color: #9354FF;
+            box-shadow: 0 4px 12px rgba(147, 84, 255, 0.1);
+        }
+        
+        .faq-question {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #9354FF;
+            margin-bottom: 0.75rem;
+        }
+        
+        .faq-answer {
+            color: #4b5563;
+            line-height: 1.7;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(135deg, #E9DDFF 0%, #d4c5f9 100%);
+            color: #9354FF;
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 2px solid #9354FF;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f9fafb;
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .icon {
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .nav { flex-direction: column; }
+            .container { padding: 1rem; }
+            .header h1 { font-size: 1.5rem; }
+            .risk-header { flex-direction: column; gap: 0.5rem; }
+            .risk-meta { flex-direction: column; gap: 0.5rem; }
+            .header-content { flex-direction: column; text-align: center; }
+            .chart-wrapper { height: 200px; }
+            .hero-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQDIrcT_zWeHX-8WAYX8x9b_MveprKSWGEgQ&s" alt="NEXA Logo" class="logo">
+            </div>
+            <div class="header-text">
+                <h1>Web Team Restructuring</h1>
+                <p>Strategic Cost Optimization & Operational Excellence</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="nav">
+            <button class="nav-btn active" onclick="showSection('overview')">Overview & Reasoning</button>
+            <button class="nav-btn" onclick="showSection('financial')">Financial Impact</button>
+            <button class="nav-btn" onclick="showSection('team')">Team Structure</button>
+            <button class="nav-btn" onclick="showSection('risks')">Risk Mitigation</button>
+            <button class="nav-btn" onclick="showSection('faqs')">Risk Questions Answered</button>
+        </div>
+
+        <!-- Overview & Reasoning -->
+        <div id="overview" class="section active">
+            <div class="hero-stats">
+                <div class="hero-stat-card">
+                    <div class="hero-stat-icon">💰</div>
+                    <div class="hero-stat-value">207,108</div>
+                    <div class="hero-stat-label">Annual Savings</div>
+                    <div class="hero-stat-sublabel">AED per year</div>
+                </div>
+                <div class="hero-stat-card">
+                    <div class="hero-stat-icon">📉</div>
+                    <div class="hero-stat-value">45%</div>
+                    <div class="hero-stat-label">Cost Reduction</div>
+                    <div class="hero-stat-sublabel">Overall savings</div>
+                </div>
+                <div class="hero-stat-card">
+                    <div class="hero-stat-icon">👥</div>
+                    <div class="hero-stat-value">7 → 4</div>
+                    <div class="hero-stat-label">Team Optimization</div>
+                    <div class="hero-stat-sublabel">Core + flexible</div>
+                </div>
+                <div class="hero-stat-card">
+                    <div class="hero-stat-icon">🚀</div>
+                    <div class="hero-stat-value">40%</div>
+                    <div class="hero-stat-label">AI Productivity</div>
+                    <div class="hero-stat-sublabel">Boost with tools</div>
+                </div>
+            </div>
+
+            <!-- Compact Charts Row - Visual Aid Only -->
+            <div class="grid-2">
+                <div class="chart-container" style="padding: 1rem;">
+                    <h3 style="font-size: 0.95rem;">📊 Workload Distribution</h3>
+                    <div class="chart-wrapper" style="height: 200px;">
+                        <canvas id="workloadChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-container" style="padding: 1rem;">
+                    <h3 style="font-size: 0.95rem;">💵 Cost Comparison</h3>
+                    <div class="chart-wrapper" style="height: 200px;">
+                        <canvas id="costComparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="chart-container" style="padding: 1rem;">
+                    <h3 style="font-size: 0.95rem;">📈 Cost Structure</h3>
+                    <div class="chart-wrapper" style="height: 200px;">
+                        <canvas id="costBreakdownChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-container" style="padding: 1rem;">
+                    <h3 style="font-size: 0.95rem;">👨‍💻 Team Size</h3>
+                    <div class="chart-wrapper" style="height: 200px;">
+                        <canvas id="teamSizeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content - Full Width, Text Dominates -->
+            <div class="card">
+                <h2><span class="icon">📋</span> The Current Situation</h2>
+                
+                <div class="warning-box">
+                    <h4><span class="icon">⚠️</span> The Challenge We're Facing</h4>
+                    <p>The ongoing war and regional instability have significantly impacted business conditions across the region. While we maintain a capable team of 7 people costing <strong>37,989 AED/month</strong>, the current environment demands we operate more efficiently to ensure business continuity and protect jobs.</p>
+                    <p style="margin-top: 1rem;"><strong>Our Current Workload:</strong></p>
+                    <ul>
+                        <li><strong>40% of work:</strong> Landing pages and maintenance</li>
+                        <li><strong>45% of work:</strong> Ongoing projects</li>
+                        <li><strong>15% of work:</strong> Integrations</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>The Reality:</strong> In uncertain times, we must build a leaner, more resilient structure that can weather market volatility while leveraging AI tools (30-40% productivity gains) to maintain output with fewer resources. This restructuring protects NEXA's stability and the core team's job security.</p>
+                </div>
+
+                <div class="info-box">
+                    <h4><span class="icon">👥</span> Current Team (7 People - 37,989 AED/month)</h4>
+                    <ul>
+                        <li><strong>Aman Goyal</strong> (8,143 AED) - Lead HubSpot Developer</li>
+                        <li><strong>Abdel Menam</strong> (9,050 AED) - HubSpot/Frontend Developer</li>
+                        <li><strong>Mohammad Saiful Alam</strong> (7,093 AED) - Integration Specialist</li>
+                        <li><strong>Muneer Panangadan</strong> (5,303 AED) - Backend/Maintenance</li>
+                        <li><strong>Harsh Kumar</strong> (3,376 AED) - HubSpot Developer</li>
+                        <li><strong>Shemoel Ahmed</strong> (3,051 AED) - Designer (AI-savvy, independent)</li>
+                        <li><strong>Talha Rajput</strong> (1,973 AED) - Designer (requires supervision)</li>
+                    </ul>
+                </div>
+
+                <h3 style="color: #9354FF;"><span class="icon">🔍</span> Key Problems We Need to Solve</h3>
+                
+                <div class="problem-card">
+                    <div class="problem-number">1</div>
+                    <h4>Three HubSpot Developers for Work That Needs Two</h4>
+                    <p><strong>The Problem:</strong> We have Aman, Menam, and Harsh all doing HubSpot development work. Our actual HubSpot workload (landing pages, site builds, maintenance) needs approximately 1.5-2 full-time developers maximum. This means we're paying for 1+ developer beyond what the work requires.</p>
+                    <p style="margin-top: 0.75rem;"><strong>The Inefficiency:</strong> When you have 3 people covering the same type of work that 2 can handle, you're not getting 50% more output - you're getting redundancy without added value. The third person isn't providing backup or specialization, just overlap.</p>
+                    <p style="margin-top: 0.75rem;"><strong>Better Structure:</strong> Keep one strong HubSpot developer (Harsh at 3,376 AED), bring in Menam only for large projects that need extra hands. Save the difference while maintaining same capability.</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-number">2</div>
+                    <h4>Two Designers When AI-Augmented Workflow Needs One</h4>
+                    <p><strong>The Problem:</strong> We have Shemoel (AI-savvy, independent) and Talha (requires constant supervision). With modern AI design tools (Figma AI, v0.dev, Midjourney), a single skilled designer can handle what previously needed two designers:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li><strong>Design iterations:</strong> AI generates 10+ variations in minutes vs hours of manual work</li>
+                        <li><strong>Asset creation:</strong> AI handles icons, illustrations, mockups that junior designers typically produce</li>
+                        <li><strong>Responsive layouts:</strong> AI auto-generates mobile/tablet versions from desktop designs</li>
+                        <li><strong>Supervision overhead:</strong> Talha requires Shemoel's guidance, negating the benefit of having two designers</li>
+                    </ul>
+                    <p style="margin-top: 0.75rem;"><strong>Better Structure:</strong> Keep Shemoel (independent + AI-savvy) who can leverage AI to match two-designer output. Use freelance designers only for overflow work when needed.</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-number">3</div>
+                    <h4>Premium-Cost Developers Doing Mid-Level Work</h4>
+                    <p><strong>The Problem:</strong> Our highest-cost developers (Aman 8,143 AED, Menam 9,050 AED) spend significant time on routine development work that could be handled by mid-level developers with AI assistance:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li><strong>Standard landing pages:</strong> AI tools can generate 70% of the code, mid-level dev finishes it</li>
+                        <li><strong>HubSpot templates:</strong> Repetitive work that doesn't require senior-level expertise</li>
+                        <li><strong>Code debugging:</strong> AI can identify and suggest fixes for most common bugs</li>
+                        <li><strong>Module development:</strong> AI-assisted developers can build modules with proper prompting</li>
+                    </ul>
+                    <p style="margin-top: 0.75rem;"><strong>Better Structure:</strong> Keep one mid-level developer (Harsh 3,376 AED) with AI tools to handle routine work. Save 8,000-9,000 AED monthly while maintaining same output quality.</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-number">4</div>
+                    <h4>Integration Work: Single Person, Zero Backup</h4>
+                    <p><strong>The Problem:</strong> Saiful is our only integration specialist. If he's unavailable for any reason (sick leave, vacation, resignation), integration work completely stops:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li><strong>API integrations:</strong> No one else can troubleshoot API issues or debug webhook failures</li>
+                        <li><strong>Data transformations:</strong> Complex mapping and data flow logic requires specialized knowledge</li>
+                        <li><strong>Third-party systems:</strong> Each integration has unique quirks only Saiful understands</li>
+                        <li><strong>No knowledge transfer:</strong> Integration expertise lives only in Saiful's head</li>
+                    </ul>
+                    <p style="margin-top: 0.75rem;"><strong>Better Structure:</strong> Keep Saiful on retainer (4,500-5,000 AED) but train Harsh as integration backup. Add Mubeena as third-level support. Create documentation for critical integrations. Build redundancy without losing Saiful's expertise.</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-number">5</div>
+                    <h4>Not Leveraging AI to Multiply Developer/Designer Output</h4>
+                    <p><strong>The Problem:</strong> AI development and design tools have matured significantly in the past 18 months, yet we're still staffed and working like it's 2022. Current AI capabilities:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li><strong>Claude/Cursor AI for developers:</strong> Writes 60-70% of code, handles debugging, generates tests - reduces dev time by 40-60%</li>
+                        <li><strong>Figma AI for designers:</strong> Auto-generates variations, responsive layouts, design systems - cuts iteration time by 50%+</li>
+                        <li><strong>AI code review:</strong> Catches 80% of bugs before human review, spots security issues automatically</li>
+                        <li><strong>Proven impact:</strong> 4-person AI-augmented team = 7-person traditional team output</li>
+                    </ul>
+                    <p style="margin-top: 0.75rem;"><strong>Better Structure:</strong> Invest 400 AED/month in AI tools. Train team to leverage AI effectively. Right-size team (4 core) knowing AI bridges the gap. Same output, lower cost, more sustainable.</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-number">6</div>
+                    <h4>100% Fixed Costs When Work Fluctuates</h4>
+                    <p><strong>The Problem:</strong> All 7 team members (37,989 AED/month) are full-time fixed cost. Project volumes naturally fluctuate - some months have 3 simultaneous builds, other months just maintenance. But costs never adjust:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li><strong>Slow months:</strong> Pay full team salaries even when there's only 60% utilization</li>
+                        <li><strong>Busy months:</strong> Can't quickly scale up without long hiring cycles</li>
+                        <li><strong>Project delays:</strong> Client postpones project by 2 months, we still pay full developer salaries</li>
+                        <li><strong>Rigid structure:</strong> Can't adjust team size to match actual workload</li>
+                    </ul>
+                    <p style="margin-top: 0.75rem;"><strong>Better Structure:</strong> 4 core full-time (16,230 AED fixed) + project-based pool (Saiful retainer 4,500-5,000 AED, Menam project-based avg 4,500-5,000 AED). Costs flex with work. Total: 20,730 AED average vs 37,989 AED fixed.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">🎯</span> The Strategic Restructuring Plan</h2>
+                
+                <div class="success-box">
+                    <h4><span class="icon">✓</span> Core Strategy: Build Crisis-Resilient Structure</h4>
+                    <p>Transform from <strong>7 full-time fixed cost</strong> to <strong>4 core full-time + flexible project-based capacity</strong>. This protects business continuity during uncertain times while maintaining delivery capability through AI-augmented efficiency.</p>
+                    <p style="margin-top: 0.75rem;"><strong>Why This Protects NEXA & Jobs:</strong> The 4-person core team has secure, sustainable employment. AI productivity boost (30-40%) means we maintain output quality with smaller team. Variable capacity flexes with actual work - no cash burn during slow months, no missed opportunities during busy months. This structure can survive extended market volatility.</p>
+                </div>
+
+                <h3 style="color: #9354FF;"><span class="icon">👥</span> The New Team Structure</h3>
+                
+                <div class="info-box">
+                    <h4><span class="icon">⭐</span> CORE TEAM - Full-Time Fixed (16,230 AED/month)</h4>
+                    <p style="margin-bottom: 1.5rem;"><strong>These are the essential people who handle day-to-day operations:</strong></p>
+                    
+                    <div class="team-member-card">
+                        <div class="team-member-header">
+                            <div class="team-member-avatar">M</div>
+                            <div class="team-member-info">
+                                <div class="team-member-name">Muneer Panangadan</div>
+                                <div class="team-member-role">Backend + Maintenance Lead</div>
+                            </div>
+                            <div class="team-member-cost">5,303 AED</div>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #6b7280;">
+                            <strong>Why Essential:</strong> Our ONLY backend developer. Handles all server infrastructure, database work, and maintenance for revenue clients. In uncertain times, continuity of client services is critical - cannot risk disruption with project-based resource. Backend expertise is essential for business continuity.
+                        </p>
+                    </div>
+                    
+                    <div class="team-member-card">
+                        <div class="team-member-header">
+                            <div class="team-member-avatar">H</div>
+                            <div class="team-member-info">
+                                <div class="team-member-name">Harsh Kumar</div>
+                                <div class="team-member-role">HubSpot Developer → Growing to Integrations</div>
+                            </div>
+                            <div class="team-member-cost">3,376 AED</div>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #6b7280;">
+                            <strong>Why Essential:</strong> Most cost-effective developer who can scale into complex work. Will become our HubSpot primary and integration backup. Creates redundancy we currently lack. Highest ROI team member.
+                        </p>
+                    </div>
+                    
+                    <div class="team-member-card">
+                        <div class="team-member-header">
+                            <div class="team-member-avatar">S</div>
+                            <div class="team-member-info">
+                                <div class="team-member-name">Shemoel Ahmed</div>
+                                <div class="team-member-role">Design Lead (AI-Augmented)</div>
+                            </div>
+                            <div class="team-member-cost">3,051 AED</div>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #6b7280;">
+                            <strong>Why Essential:</strong> Independent performer, requires minimal management. Already using AI tools effectively (30% faster). Can handle all design work solo with AI assistance.
+                        </p>
+                    </div>
+                    
+                    <div class="team-member-card">
+                        <div class="team-member-header">
+                            <div class="team-member-avatar">SA</div>
+                            <div class="team-member-info">
+                                <div class="team-member-name">Mohammad Saiful Alam</div>
+                                <div class="team-member-role">Integration Specialist (Retainer)</div>
+                            </div>
+                            <div class="team-member-cost">4,500-5,000 AED</div>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #6b7280;">
+                            <strong>Why Retained:</strong> Extensive integration expertise. Rather than removing this capability completely, we retain it at reduced cost. Works project-basis when integration work comes in.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h4><span class="icon">🔄</span> FLEXIBLE CAPACITY - Project-Based Pool</h4>
+                    <p style="margin-bottom: 1rem;"><strong>What This Means:</strong> Instead of paying full salaries every month whether we have work or not, we have pre-approved resources we can activate when specific projects require it. Pay only when we actually use them.</p>
+                    
+                    <div class="team-member-card" style="background: linear-gradient(135deg, #fffbeb 0%, #fff 100%); border-color: #f59e0b;">
+                        <div class="team-member-header">
+                            <div class="team-member-avatar" style="background: linear-gradient(135deg, #f59e0b, #d97706);">AM</div>
+                            <div class="team-member-info">
+                                <div class="team-member-name">Abdel Menam</div>
+                                <div class="team-member-role">Available for Large HubSpot Builds</div>
+                            </div>
+                            <div class="team-member-cost">4,500-5,000 AED</div>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #92400e;">
+                            <strong>When to Use:</strong> Large website builds (3+ months), complex frontend work beyond Harsh's current capability, or multiple simultaneous projects. We call him in for specific jobs, pay project rate, then release when project completes.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4><span class="icon">✗</span> EXITS - Who Leaves and Why</h4>
+                    <p style="margin-bottom: 1rem;"><strong>Two people will exit completely:</strong></p>
+                    
+                    <p><strong>Aman Goyal (8,143 AED/month saved)</strong></p>
+                    <p style="font-size: 0.9rem; color: #92400e; margin-left: 1rem; margin-bottom: 1rem;">
+                        <em>Reason:</em> Management decision based on organizational restructuring priorities.
+                    </p>
+                    
+                    <p><strong>Talha Rajput (1,973 AED/month saved)</strong></p>
+                    <p style="font-size: 0.9rem; color: #92400e; margin-left: 1rem;">
+                        <em>Reason:</em> Requires constant supervision from Shemoel, creating management inefficiency. AI design tools now handle the variations and iterations Talha did under guidance. AI tools have replaced the routine design work that justified a second designer.
+                    </p>
+                </div>
+
+                <div class="success-box">
+                    <h4><span class="icon">🚀</span> MUBEENA - Role Evolution: PM → Technical PM + Dev Support + AI Leverage</h4>
+                    <p><strong>Current:</strong> 100% Project Management</p>
+                    <p><strong>New:</strong> 50% PM + 50% Technical Execution</p>
+                    
+                    <p style="margin-top: 1rem;"><strong>Why This Change is Necessary:</strong></p>
+                    <p style="margin-left: 1rem; color: #065f46;">With a leaner team, we need every person to contribute directly to delivery. Mubeena has developer background and can provide the technical oversight and backup development capacity the smaller team needs. AI tools create the time capacity to do both PM and technical work effectively.</p>
+                    
+                    <p style="margin-top: 1rem;"><strong>AI Time Savings Enable Dual Role:</strong></p>
+                    <ul>
+                        <li>Code review with Claude: 45min → 20min (55% faster)</li>
+                        <li>Integration development: 10hrs → 4hrs (60% faster)</li>
+                        <li>Bug fixing: 3hrs → 30min (83% faster)</li>
+                        <li>Module development: 8hrs → 2.5hrs (70% faster)</li>
+                        <li><strong>Total time freed: ~12 hours/week</strong> - exactly enough for hybrid PM + technical role</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">✅</span> Why This Restructuring Solves Our Problems</h2>
+
+                <div class="success-box">
+                    <h4><span class="icon">✓</span> Problem 1 Solved: Financial Resilience in Crisis</h4>
+                    <p><strong>Before:</strong> 37,989 AED monthly fixed cost regardless of market conditions (war impact, client delays, budget cuts)</p>
+                    <p><strong>After:</strong> 16,230 AED fixed + variable costs that adjust with actual work</p>
+                    <p style="margin-top: 0.75rem;"><strong>Result:</strong> We can survive multiple slow months without burning through reserves. When market recovers, we scale up. When market contracts, costs contract. This is how businesses weather regional instability.</p>
+                </div>
+
+                <div class="success-box">
+                    <h4><span class="icon">✓</span> Problem 2 Solved: Redundancy → Strategic Backup</h4>
+                    <p><strong>Before:</strong> 3 people on HubSpot (wasteful overlap), 1 on integrations (dangerous single point)</p>
+                    <p><strong>After:</strong> Harsh (HubSpot primary) + Saiful (integration primary) + Mubeena (backup for both)</p>
+                    <p style="margin-top: 0.75rem;"><strong>Result:</strong> Every critical area has primary + backup. No redundancy waste, no single points of failure.</p>
+                </div>
+
+                <div class="success-box">
+                    <h4><span class="icon">✓</span> Problem 3 Solved: Right-Sized Resources</h4>
+                    <p><strong>Before:</strong> 8-9K developers doing landing pages</p>
+                    <p><strong>After:</strong> 3.4K developer with AI assistance handles routine work, expensive resources only for complex projects</p>
+                    <p style="margin-top: 0.75rem;"><strong>Result:</strong> Appropriate cost-to-complexity ratio. High-ROI resource allocation.</p>
+                </div>
+
+                <div class="success-box">
+                    <h4><span class="icon">✓</span> Problem 4 Solved: Technology as Survival Tool</h4>
+                    <p><strong>Investment:</strong> 400 AED/month in AI tools (Claude, Cursor AI, Figma AI)</p>
+                    <p><strong>Return:</strong> 30-40% productivity increase = 4-person output equals 7-person output</p>
+                    <p style="margin-top: 0.75rem;"><strong>Result:</strong> We maintain delivery capability with smaller, sustainable team. This is how businesses survive crisis - embrace technology, reduce costs, preserve jobs for those who remain.</p>
+                </div>
+
+                <div class="success-box">
+                    <h4><span class="icon">✓</span> Problem 5 Solved: Adaptive Cost Structure for Volatile Times</h4>
+                    <p><strong>Before:</strong> 100% fixed costs (37,989 AED monthly) - vulnerable to market volatility</p>
+                    <p><strong>After:</strong> 43% fixed (16,230 AED) + 57% variable (flex with actual work)</p>
+                    <p style="margin-top: 0.75rem;"><strong>Result:</strong> Business can survive extended slow periods caused by regional instability. Can scale for opportunities without hiring delays. Flexible structure protects both business continuity and core team job security.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Financial Impact -->
+        <div id="financial" class="section">
+            <div class="hero-stats">
+                <div class="hero-stat-card">
+                    <div class="hero-stat-icon">💵</div>
+                    <div class="hero-stat-value">17,259</div>
+                    <div class="hero-stat-label">Monthly Savings</div>
+                    <div class="hero-stat-sublabel">AED per month</div>
+                </div>
+                <div class="hero-stat-card">
+                    <div class="hero-stat-icon">💰</div>
+                    <div class="hero-stat-value">207,108</div>
+                    <div class="hero-stat-label">Annual Savings</div>
+                    <div class="hero-stat-sublabel">AED per year</div>
+                </div>
+                <div class="hero-stat-card">
+                    <div class="hero-stat-icon">📊</div>
+                    <div class="hero-stat-value">45%</div>
+                    <div class="hero-stat-label">Cost Reduction</div>
+                    <div class="hero-stat-sublabel">Overall savings</div>
+                </div>
+                <div class="hero-stat-card">
+                    <div class="hero-stat-icon">📉</div>
+                    <div class="hero-stat-value">57%</div>
+                    <div class="hero-stat-label">Fixed Cost Cut</div>
+                    <div class="hero-stat-sublabel">21,759 AED/month</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">💸</span> Financial Impact Analysis</h2>
+                
+                <div class="grid-2">
+                    <div class="team-box current">
+                        <h3 style="margin-bottom: 1rem; color: #991b1b;">📌 Current State</h3>
+                        <div class="member">
+                            <div>
+                                <div class="member-name">Aman Goyal</div>
+                                <div class="member-role">Lead HubSpot Developer</div>
+                            </div>
+                            <div class="member-cost">8,143 AED</div>
+                        </div>
+                        <div class="member">
+                            <div>
+                                <div class="member-name">Abdel Menam</div>
+                                <div class="member-role">HubSpot/Frontend Developer</div>
+                            </div>
+                            <div class="member-cost">9,050 AED</div>
+                        </div>
+                        <div class="member">
+                            <div>
+                                <div class="member-name">Mohammad Saiful Alam</div>
+                                <div class="member-role">Integration Specialist</div>
+                            </div>
+                            <div class="member-cost">7,093 AED</div>
+                        </div>
+                        <div class="member">
+                            <div>
+                                <div class="member-name">Muneer Panangadan</div>
+                                <div class="member-role">Backend/Maintenance</div>
+                            </div>
+                            <div class="member-cost">5,303 AED</div>
+                        </div>
+                        <div class="member">
+                            <div>
+                                <div class="member-name">Harsh Kumar</div>
+                                <div class="member-role">HubSpot Developer</div>
+                            </div>
+                            <div class="member-cost">3,376 AED</div>
+                        </div>
+                        <div class="member">
+                            <div>
+                                <div class="member-name">Shemoel Ahmed</div>
+                                <div class="member-role">Designer</div>
+                            </div>
+                            <div class="member-cost">3,051 AED</div>
+                        </div>
+                        <div class="member">
+                            <div>
+                                <div class="member-name">Talha Rajput</div>
+                                <div class="member-role">Designer</div>
+                            </div>
+                            <div class="member-cost">1,973 AED</div>
+                        </div>
+                        <div class="total">
+                            <span>Total Monthly Cost:</span>
+                            <span class="amount">37,989 AED</span>
+                        </div>
+                    </div>
+
+                    <div class="team-box proposed">
+                        <h3 style="margin-bottom: 1rem; color: #7030CC;">✨ Proposed State</h3>
+                        <div style="font-weight: 600; margin-bottom: 0.75rem; color: #9354FF; font-size: 0.9rem;">FIXED COSTS:</div>
+                        <div class="member">
+                            <div>
+                                <div class="member-name">Muneer Panangadan</div>
+                                <div class="member-role">Backend/Maintenance</div>
+                            </div>
+                            <div class="member-cost">5,303 AED</div>
+                        </div>
+                        <div class="member">
+                            <div>
+                                <div class="member-name">Harsh Kumar</div>
+                                <div class="member-role">HubSpot + Integrations</div>
+                            </div>
+                            <div class="member-cost">3,376 AED</div>
+                        </div>
+                        <div class="member">
+                            <div>
+                                <div class="member-name">Shemoel Ahmed</div>
+                                <div class="member-role">Design Lead</div>
+                            </div>
+                            <div class="member-cost">3,051 AED</div>
+                        </div>
+                        <div class="member">
+                            <div>
+                                <div class="member-name">Saiful Alam (Retainer)</div>
+                                <div class="member-role">Integration specialist</div>
+                            </div>
+                            <div class="member-cost">4,500-5,000 AED</div>
+                        </div>
+                        <div style="border-top: 2px solid #9354FF; padding-top: 0.75rem; margin: 0.75rem 0; display: flex; justify-content: space-between; font-weight: 600; color: #9354FF;">
+                            <span>Subtotal Fixed:</span>
+                            <span>16,230 AED</span>
+                        </div>
+                        
+                        <div style="font-weight: 600; margin: 1rem 0 0.75rem 0; color: #9354FF; font-size: 0.9rem;">VARIABLE COSTS (Estimated avg):</div>
+                        <div class="member">
+                            <div>
+                                <div class="member-name">Menam (Projects)</div>
+                                <div class="member-role">Large builds as needed</div>
+                            </div>
+                            <div class="member-cost">4,500-5,000 AED</div>
+                        </div>
+                        <div style="border-top: 2px solid #9354FF; padding-top: 0.75rem; margin: 0.75rem 0; display: flex; justify-content: space-between; font-weight: 600; color: #9354FF;">
+                            <span>Subtotal Variable:</span>
+                            <span>4,500-5,000 AED</span>
+                        </div>
+                        
+                        <div class="total" style="background: linear-gradient(135deg, #9354FF, #7030CC);">
+                            <span>Total Monthly Cost:</span>
+                            <span class="amount">20,730 AED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">📊</span> Cost Breakdown by Decision</h2>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Decision</th>
+                            <th>Current Cost</th>
+                            <th>Proposed Cost</th>
+                            <th>Monthly Savings</th>
+                            <th>Annual Savings</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Remove Aman</strong></td>
+                            <td>8,143 AED</td>
+                            <td>0 AED</td>
+                            <td style="color: #9354FF; font-weight: 600;">8,143 AED</td>
+                            <td style="color: #9354FF; font-weight: 600;">97,716 AED</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Remove Talha</strong></td>
+                            <td>1,973 AED</td>
+                            <td>0 AED</td>
+                            <td style="color: #9354FF; font-weight: 600;">1,973 AED</td>
+                            <td style="color: #9354FF; font-weight: 600;">23,676 AED</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Saiful to Retainer</strong></td>
+                            <td>7,093 AED</td>
+                            <td>4,500-5,000 AED</td>
+                            <td style="color: #9354FF; font-weight: 600;">2,593 AED</td>
+                            <td style="color: #9354FF; font-weight: 600;">31,116 AED</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Menam to Project-Based</strong></td>
+                            <td>9,050 AED</td>
+                            <td>4,500-5,000 AED</td>
+                            <td style="color: #9354FF; font-weight: 600;">4,550 AED</td>
+                            <td style="color: #9354FF; font-weight: 600;">54,600 AED</td>
+                        </tr>
+                        <tr style="background: linear-gradient(135deg, #E9DDFF 0%, #fff 100%); font-weight: 600;">
+                            <td><strong>TOTAL SAVINGS</strong></td>
+                            <td>37,989 AED</td>
+                            <td>20,730 AED</td>
+                            <td style="color: #9354FF; font-size: 1.1rem;">17,259 AED</td>
+                            <td style="color: #9354FF; font-size: 1.1rem;">207,108 AED</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box" style="margin-top: 2rem;">
+                    <h4><span class="icon">💡</span> Retainer Model Explained</h4>
+                    <p><strong>Instead of completely removing Saiful and Menam's expertise, we're implementing a cost-cutting alternative:</strong></p>
+                    <ul>
+                        <li><strong>Saiful Alam:</strong> Moving from 7,093 AED full-time to 4,500-5,000 AED retainer range. This retains his extensive integration expertise while reducing fixed cost by ~36%.</li>
+                        <li><strong>Abdel Menam:</strong> Moving from 9,050 AED full-time to project-based (estimated 4,500-5,000 AED average monthly). We keep his HubSpot development capability accessible but only pay when we actually use it.</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>Why Retainers Work Better Than Full Removal:</strong> We preserve specialized skills and relationships while significantly cutting costs. They maintain income stream, we maintain access to expertise, both sides benefit from flexibility.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Structure -->
+        <div id="team" class="section">
+            <div class="card">
+                <h2><span class="icon">👥</span> Detailed Team Structure & Responsibilities</h2>
+
+                <h3 style="color: #9354FF;"><span class="icon">⭐</span> CORE TEAM (Retained Full-Time)</h3>
+
+                <div class="success-box">
+                    <h4>Muneer Panangadan - 5,303 AED/month</h4>
+                    <p><strong>Role:</strong> Backend Developer + Maintenance Lead</p>
+                    <p><strong>Why Essential:</strong></p>
+                    <ul>
+                        <li>ONLY backend resource - irreplaceable for server, database, and API work</li>
+                        <li>Manages all non-HubSpot maintenance for revenue clients</li>
+                        <li>Critical for system stability and ongoing client relationships</li>
+                        <li>Backend expertise takes years to build - cannot be easily outsourced or replaced</li>
+                    </ul>
+                    <p><strong>Impact if Removed:</strong> Immediate maintenance service disruption, client churn risk, no one to handle server issues</p>
+                </div>
+
+                <div class="success-box">
+                    <h4>Harsh Kumar - 3,376 AED/month</h4>
+                    <p><strong>Role:</strong> HubSpot Developer → Growing into Integrations</p>
+                    <p><strong>Why Essential:</strong></p>
+                    <ul>
+                        <li>Demonstrated integration capability - can grow with mentorship</li>
+                        <li>Lowest-cost developer who can scale into complex work</li>
+                        <li>Creates redundancy on both HubSpot AND integration work</li>
+                        <li>Cost-effective resource (3,376 AED vs 8,143 AED)</li>
+                    </ul>
+                    <p><strong>Growth Path:</strong> Month 1-2 intensive Saiful mentorship → Month 3+ handles integrations independently</p>
+                    <p><strong>Impact if Removed:</strong> Zero HubSpot capability when Saiful project-based, no integration backup</p>
+                </div>
+
+                <div class="success-box">
+                    <h4>Shemoel Ahmed - 3,051 AED/month</h4>
+                    <p><strong>Role:</strong> Design Lead (AI-Augmented)</p>
+                    <p><strong>Why Essential:</strong></p>
+                    <ul>
+                        <li>Independent performer - requires minimal management overhead</li>
+                        <li>AI-savvy: Uses v0.dev, Figma AI effectively (30% faster output)</li>
+                        <li>Recent performance review: Highly appreciated, massively using AI</li>
+                        <li>Lowest-cost designer with highest output quality</li>
+                    </ul>
+                    <p><strong>Capacity:</strong> Can handle all design work with AI tools</p>
+                    <p><strong>Impact if Removed:</strong> Zero design capability, expensive freelancers needed (6-8K/month)</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Mohammad Saiful Alam - 4,500-5,000 AED/month Range (Retainer)</h4>
+                    <p><strong>Role:</strong> Integration Specialist (Project-Based)</p>
+                    <p><strong>Why Retainer Model:</strong></p>
+                    <ul>
+                        <li>Extensive integration experience - specialized expertise worth preserving</li>
+                        <li>Work is project-driven, not daily operational need</li>
+                        <li>Retainer provides cost savings (vs 7,093 full-time) while maintaining expertise access</li>
+                        <li>Creates win-win: he gets flexibility, we get expertise at lower fixed cost</li>
+                    </ul>
+                    <p><strong>Transition Plan:</strong> Month 1 intensive knowledge transfer to Harsh, then retainer model Month 2+</p>
+                </div>
+
+                <h3 style="color: #f59e0b; margin-top: 2rem;"><span class="icon">🔄</span> PROJECT-BASED POOL</h3>
+
+                <div class="warning-box">
+                    <h4>Abdel Menam - Project-Based (4,500-5,000 AED estimated avg)</h4>
+                    <p><strong>Usage Model:</strong> Available for specific large HubSpot builds only</p>
+                    <p><strong>Why Project-Based Works Better:</strong></p>
+                    <ul>
+                        <li>Cost reduction: 9,050 full-time → 4,500 average = 50% savings</li>
+                        <li>Pay only when we use his capability (large website builds, complex frontend)</li>
+                        <li>Routine work now covered by Harsh + Mubeena + AI tools</li>
+                        <li>His focused development strength perfect for project model</li>
+                    </ul>
+                    <p><strong>When to Activate:</strong> Large HubSpot website build (3+ month project), complex frontend beyond Harsh's capability, multiple simultaneous projects</p>
+                </div>
+
+                <h3 style="color: #dc2626; margin-top: 2rem;"><span class="icon">✗</span> EXITS</h3>
+
+                <div style="background: linear-gradient(135deg, #fef2f2 0%, #fff 100%); border: 2px solid #fca5a5; padding: 1.5rem; border-radius: 12px; margin: 1rem 0;">
+                    <h4 style="color: #991b1b;">Aman Goyal - Lead HubSpot Developer</h4>
+                    <p><strong>Monthly Savings: 8,143 AED | Annual: 97,716 AED</strong></p>
+                    <p style="margin-top: 0.75rem;"><strong>Reason for Exit:</strong> Management decision based on organizational restructuring priorities.</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #fef2f2 0%, #fff 100%); border: 2px solid #fca5a5; padding: 1.5rem; border-radius: 12px; margin: 1rem 0;">
+                    <h4 style="color: #991b1b;">Talha Rajput - Designer</h4>
+                    <p><strong>Monthly Savings: 1,973 AED | Annual: 23,676 AED</strong></p>
+                    <p><strong>Reason for Exit:</strong></p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem; color: #7f1d1d;">
+                        <li>Requires constant supervision - management inefficiency</li>
+                        <li>AI tools (v0.dev, Figma AI) replace routine design work he handled with guidance</li>
+                        <li>Current design workload doesn't justify two designers with AI acceleration</li>
+                    </ul>
+                    <p style="margin-top: 0.75rem;"><strong>Capability Preserved:</strong> Shemoel (independent + AI-augmented) + freelance backup pool for overflow</p>
+                </div>
+
+                <h3 style="color: #9354FF; margin-top: 2rem;"><span class="icon">🚀</span> Mubeena - Role Expansion: Technical PM + Dev Support + AI</h3>
+
+                <div class="info-box">
+                    <h4>Technical PM + Developer Support + AI-Powered Execution</h4>
+                    <p><strong>From:</strong> Pure project management</p>
+                    <p><strong>To:</strong> 50% PM + 50% Technical Support & AI-Assisted Development</p>
+                    
+                    <p style="margin-top: 1rem;"><strong>New Technical Responsibilities:</strong></p>
+                    <ul>
+                        <li><strong>Code Review:</strong> Quality gatekeeper for all team output</li>
+                        <li><strong>Complex Bug Fixes:</strong> Production issues that stump the team</li>
+                        <li><strong>Integration Development:</strong> Backup for Saiful, mentor Harsh</li>
+                        <li><strong>Custom HubSpot Modules:</strong> Complex builds beyond Harsh's current level</li>
+                        <li><strong>AI-Powered Development:</strong> Rapid prototyping using Claude and Cursor AI</li>
+                    </ul>
+
+                    <p style="margin-top: 1rem;"><strong>AI Time Savings Enable Dual Role:</strong></p>
+                    <ul>
+                        <li>Code review with Claude: 45min → 20min (55% faster)</li>
+                        <li>Integration dev with Cursor AI: 10hrs → 4hrs (60% faster)</li>
+                        <li>Bug fixing with AI: 3hrs → 30min (83% faster)</li>
+                        <li>Module development: 8hrs → 2.5hrs (70% faster)</li>
+                        <li><strong>Total time freed: 12 hours/week</strong> = capacity for hybrid role</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Keep the rest of the sections (Risks and FAQs) exactly the same as before -->
+        <!-- Risk Mitigation -->
+        <div id="risks" class="section">
+            <div class="card">
+                <h2><span class="icon">⚠️</span> Comprehensive Risk Analysis & Mitigation</h2>
+                <p style="color: #6b7280; margin-bottom: 2rem;">Every major risk identified with probability, impact, and concrete mitigation strategies.</p>
+
+                <div class="risk-item high">
+                    <div class="risk-header">
+                        <div class="risk-title">Risk 1: Integration Dependency (Saiful Availability)</div>
+                        <div class="risk-badge high">HIGH PRIORITY</div>
+                    </div>
+                    <div class="risk-meta">
+                        <div><strong>Probability:</strong> Medium (40%)</div>
+                        <div><strong>Impact:</strong> High</div>
+                        <div><strong>Timeline:</strong> Month 2-6</div>
+                    </div>
+                    <div class="risk-description">
+                        <strong>The Risk:</strong> Saiful on project-based retainer may take another full-time job within 3-6 months. When urgent integration issue arises, he's unavailable or prioritizes other work. Critical integrations could break without expert available to fix quickly.
+                    </div>
+                    <div class="mitigation-section">
+                        <h5>✓ Concrete Mitigations:</h5>
+                        <ul>
+                            <li><strong>Retainer Contract with SLA:</strong> 48-hour response time guaranteed, priority access for critical issues</li>
+                            <li><strong>Harsh Intensive Mentorship (Month 1-3):</strong> Week 1-4 Saiful full-time hands-on knowledge transfer, paired programming, code walkthroughs recorded</li>
+                            <li><strong>Mubeena as Integration Backup:</strong> Handles medium-complexity integrations, reviews Harsh's work, available for emergencies</li>
+                            <li><strong>Complete Documentation:</strong> Architecture diagrams, API docs, troubleshooting playbooks, video library</li>
+                            <li><strong>Escalation Plan:</strong> Extend retainer hours or hire junior integration developer (4-5K AED) if needed</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="risk-item high">
+                    <div class="risk-header">
+                        <div class="risk-title">Risk 2: Design Single Point of Failure (Shemoel)</div>
+                        <div class="risk-badge high">HIGH PRIORITY</div>
+                    </div>
+                    <div class="risk-meta">
+                        <div><strong>Probability:</strong> Low-Medium (30%)</div>
+                        <div><strong>Impact:</strong> Critical</div>
+                        <div><strong>Timeline:</strong> Any time</div>
+                    </div>
+                    <div class="risk-description">
+                        <strong>The Risk:</strong> Shemoel is only designer. If he leaves or gets sick (2+ weeks), we have ZERO design capability. Cannot take new projects or deliver on ongoing work.
+                    </div>
+                    <div class="mitigation-section">
+                        <h5>✓ Concrete Mitigations:</h5>
+                        <ul>
+                            <li><strong>Pre-Vetted Freelance Pool:</strong> Identify 2-3 quality freelancers, test with small paid project, negotiate retainer terms</li>
+                            <li><strong>AI Tools Reduce Dependency:</strong> v0.dev and Figma AI can generate concepts, Mubeena + AI creates rough designs for freelancer to polish</li>
+                            <li><strong>Retention Strategy:</strong> Performance bonuses, clear growth path, recognition of critical role</li>
+                            <li><strong>Design Template Library:</strong> Library of common patterns reduces "start from zero" scenarios</li>
+                            <li><strong>Emergency Plan:</strong> Activate backup freelancer immediately (6-8K/month short-term), fast-track permanent hire</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="risk-item medium">
+                    <div class="risk-header">
+                        <div class="risk-title">Risk 3: Harsh Cannot Scale to Integrations</div>
+                        <div class="risk-badge medium">MEDIUM PRIORITY</div>
+                    </div>
+                    <div class="risk-meta">
+                        <div><strong>Probability:</strong> Medium (40%)</div>
+                        <div><strong>Impact:</strong> High</div>
+                        <div><strong>Timeline:</strong> Month 2-4</div>
+                    </div>
+                    <div class="risk-description">
+                        <strong>The Risk:</strong> Harsh currently mid-level. Complex integration work typically requires 3-5 years experience. He may struggle with API troubleshooting, error handling, complex data transformations.
+                    </div>
+                    <div class="mitigation-section">
+                        <h5>✓ Concrete Mitigations:</h5>
+                        <ul>
+                            <li><strong>Structured 6-Month Learning Plan:</strong> Month 1 Saiful full-time mentorship, gradual complexity increase, weekly code reviews</li>
+                            <li><strong>Gradual Complexity:</strong> Start with simple APIs, progress to error handling and webhooks, advance to complex transformations</li>
+                            <li><strong>AI as Training Wheels:</strong> Cursor AI and Claude help write integration code faster, learn patterns, debug issues</li>
+                            <li><strong>Performance Incentives:</strong> Clear expectations, weekly assessments, bonus for reaching capability by Month 3</li>
+                            <li><strong>Fallback Plan:</strong> If struggling Month 2, extend Saiful hours. If not ready Month 4, hire junior integration dev</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="risk-item medium">
+                    <div class="risk-header">
+                        <div class="risk-title">Risk 4: Quality Regression During Transition</div>
+                        <div class="risk-badge medium">MEDIUM PRIORITY</div>
+                    </div>
+                    <div class="risk-meta">
+                        <div><strong>Probability:</strong> Medium-High (50%)</div>
+                        <div><strong>Impact:</strong> Medium</div>
+                        <div><strong>Timeline:</strong> Month 1-2</div>
+                    </div>
+                    <div class="risk-description">
+                        <strong>The Risk:</strong> Team learning new workflows, Harsh handling more complex work, Shemoel doing all design. Quality could dip - bugs slip through, designs take longer, integrations have issues.
+                    </div>
+                    <div class="mitigation-section">
+                        <h5>✓ Concrete Mitigations:</h5>
+                        <ul>
+                            <li><strong>Code Review Process:</strong> Mubeena reviews all code before production, Claude AI pre-screens for 80% of issues</li>
+                            <li><strong>Automated Testing:</strong> Visual regression testing, accessibility checks, performance monitoring</li>
+                            <li><strong>Timeline Buffers:</strong> Add 20% to all Month 1 project estimates, no aggressive deadlines during transition</li>
+                            <li><strong>Proactive Communication:</strong> Week 1 email to key clients about optimization</li>
+                            <li><strong>Mubeena QA Safety Net:</strong> Personally test every deliverable in Month 1-2</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="risk-item medium">
+                    <div class="risk-header">
+                        <div class="risk-title">Risk 5: Core Team Retention</div>
+                        <div class="risk-badge medium">MEDIUM PRIORITY</div>
+                    </div>
+                    <div class="risk-meta">
+                        <div><strong>Probability:</strong> Medium (40%)</div>
+                        <div><strong>Impact:</strong> Critical</div>
+                        <div><strong>Timeline:</strong> Month 2-6</div>
+                    </div>
+                    <div class="risk-description">
+                        <strong>The Risk:</strong> Layoffs create uncertainty. Core team sees colleagues leave, workload increase. They start interviewing elsewhere. Losing any of them collapses the plan.
+                    </div>
+                    <div class="mitigation-section">
+                        <h5>✓ Concrete Mitigations:</h5>
+                        <ul>
+                            <li><strong>Transparent Communication:</strong> Individual 1-on-1s Week 1, clear message "you are core, your job is secure"</li>
+                            <li><strong>Performance Bonuses:</strong> Success-based bonuses Month 3 for successful transition</li>
+                            <li><strong>Clear Growth Paths:</strong> Harsh → Senior Integration Developer, Shemoel → Design Lead, Muneer → Backend Lead</li>
+                            <li><strong>Job Security Messaging:</strong> "Lean team means you're indispensable", "sustainable structure, not cutting again"</li>
+                            <li><strong>Retention Monitoring:</strong> Monthly 1-on-1s to gauge morale, address concerns immediately</li>
+                            <li><strong>Counter-Offer Ready:</strong> Up to 20% salary increase if someone gives notice</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="risk-item medium">
+                    <div class="risk-header">
+                        <div class="risk-title">Risk 6: Variable Costs Higher Than Projected</div>
+                        <div class="risk-badge medium">MEDIUM PRIORITY</div>
+                    </div>
+                    <div class="risk-meta">
+                        <div><strong>Probability:</strong> Medium (40%)</div>
+                        <div><strong>Impact:</strong> Low-Medium</div>
+                        <div><strong>Timeline:</strong> Month 2+</div>
+                    </div>
+                    <div class="risk-description">
+                        <strong>The Risk:</strong> Projected variable costs may be higher if projects more complex than expected, Saiful hours exceed retainer frequently, Menam needed more often.
+                    </div>
+                    <div class="mitigation-section">
+                        <h5>✓ Concrete Mitigations:</h5>
+                        <ul>
+                            <li><strong>Weekly Tracking:</strong> Monitor Saiful hours against retainer, track Menam project costs</li>
+                            <li><strong>Cap Overflow:</strong> Maximum hours beyond retainer, reassess if consistently exceeding</li>
+                            <li><strong>AI Reduces Need:</strong> Mubeena + Harsh + AI can handle more work, reduces variable resource need</li>
+                            <li><strong>Monthly Cost Review:</strong> Track actual vs projected, adjust projections based on reality</li>
+                            <li><strong>Worst Case Acceptable:</strong> Even if variable costs higher than projected, total still significantly below current = success</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQs / Risk Questions Answered -->
+        <div id="faqs" class="section">
+            <div class="card">
+                <h2><span class="icon">❓</span> Risk Questions Answered</h2>
+                <p style="color: #6b7280; margin-bottom: 2rem;">Common concerns and questions about the restructuring plan addressed with concrete answers.</p>
+
+                <div class="faq-item">
+                    <div class="faq-question">Q1: What if we suddenly get a big project pipeline and need more people?</div>
+                    <div class="faq-answer">
+                        <strong>Answer:</strong> The project-based model is designed exactly for this scenario. We can scale up in 1-2 weeks:
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Bring Menam back full-time (1-week notice)</li>
+                            <li>Scale Saiful hours from base retainer to full-time if needed</li>
+                            <li>Activate pre-vetted freelance designer</li>
+                            <li>Hire temporary contractors for surge capacity</li>
+                            <li>AI productivity gains create additional buffer (4-person team outputs like 7)</li>
+                        </ul>
+                        <p style="margin-top: 0.75rem;">We can be at 8-person capacity within 2 weeks while maintaining cost discipline.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Q2: Can one person do PM + Development?</div>
+                    <div class="faq-answer">
+                        <strong>Answer:</strong> Yes, with AI tools creating the capacity:
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li><strong>Time freed by AI:</strong> 12 hours/week through code review (55% faster), dev work (60% faster), bug fixing (83% faster)</li>
+                            <li><strong>Developer background:</strong> Started career as developer, this leverages existing skillset not learning from scratch</li>
+                            <li><strong>Role split:</strong> 50% PM (strategic) + 50% technical (execution with AI)</li>
+                            <li><strong>Market trend:</strong> Developer-PM hybrid roles increasingly common with AI tools</li>
+                        </ul>
+                        <p style="margin-top: 0.75rem;"><strong>Boundaries clear:</strong> PM work protected at 50% time. If PM duties suffer, hire junior PM coordinator (3K/month) - still below current structure cost.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Q3: What if Saiful refuses the retainer model and wants to leave completely?</div>
+                    <div class="faq-answer">
+                        <strong>Answer:</strong> We have contingency options:
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li><strong>Negotiate:</strong> Offer flexibility (remote, adjusted hours, better rate structure)</li>
+                            <li><strong>Short-term:</strong> Keep him full-time for 6 months (vs 12+), give Harsh more time to grow</li>
+                            <li><strong>Alternative:</strong> Hire junior integration developer (4-5K/month) + Mubeena mentors them</li>
+                            <li><strong>Emergency:</strong> External integration consultants (150-200 AED/hour for complex work)</li>
+                        </ul>
+                        <p style="margin-top: 0.75rem;"><strong>Reality check:</strong> Retainer gives Saiful flexibility (can take other work) while preserving steady income stream. Most experienced contractors prefer retainer models. Unlikely he refuses if presented correctly.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Q4: How do we know AI tools will actually deliver 30-40% productivity gains?</div>
+                    <div class="faq-answer">
+                        <strong>Answer:</strong> Already tested and verified:
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li><strong>Shemoel already using AI effectively:</strong> Recent performance review noted massive AI usage, highly appreciated work</li>
+                            <li><strong>Industry benchmarks:</strong> Studies show 35-40% faster development with AI assistance</li>
+                            <li><strong>Specific tools tested:</strong> Claude for code review (tested), Cursor AI for development (proven), Figma AI for design (Shemoel using)</li>
+                            <li><strong>Investment is minimal:</strong> 400 AED/month with 30-day cancellation - if it doesn't work, we stop</li>
+                            <li><strong>Conservative estimates:</strong> Projected 30-40%, likely higher with full adoption</li>
+                        </ul>
+                        <p style="margin-top: 0.75rem;"><strong>Worst case:</strong> If AI only gives 15-20% boost instead of 30-40%, plan still works - just slightly tighter capacity. Not a deal-breaker.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Q5: What if multiple core team members leave during the transition?</div>
+                    <div class="faq-answer">
+                        <strong>Answer:</strong> This is the nuclear scenario with clear response plan:
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li><strong>If 2+ core members resign:</strong>
+                                <ul style="margin-left: 1.5rem;">
+                                    <li>Pause restructuring immediately</li>
+                                    <li>Offer Talha/Menam return to full-time</li>
+                                    <li>Keep Saiful full-time (cancel retainer transition)</li>
+                                    <li>Emergency hiring mode for replacements</li>
+                                    <li>Cost temporarily returns to current state</li>
+                                </ul>
+                            </li>
+                            <li><strong>Prevention is key:</strong> Retention strategy (bonuses, growth paths, transparency) addresses this risk upfront</li>
+                            <li><strong>Likelihood:</strong> Low (<5%) with proper communication and retention efforts</li>
+                        </ul>
+                        <p style="margin-top: 0.75rem;"><strong>Rollback cost:</strong> 4,000 AED lost on transition investment vs 207,000 AED annual opportunity if we don't optimize. Risk is acceptable.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Q6: Can we reverse this if it fails? What's the rollback plan?</div>
+                    <div class="faq-answer">
+                        <strong>Answer:</strong> Yes, we can rollback within first 2 months:
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li><strong>Trigger points for rollback:</strong>
+                                <ul style="margin-left: 1.5rem;">
+                                    <li>Client satisfaction drops significantly</li>
+                                    <li>Quality issues requiring >20% rework rate</li>
+                                    <li>2+ core team members resign</li>
+                                    <li>Delivery timelines exceed +30% consistently</li>
+                                </ul>
+                            </li>
+                            <li><strong>Rollback process:</strong>
+                                <ul style="margin-left: 1.5rem;">
+                                    <li>Stop all transitions immediately</li>
+                                    <li>Offer Talha/Menam return (within 60 days likely still available)</li>
+                                    <li>Keep Saiful full-time</li>
+                                    <li>Return to current structure</li>
+                                </ul>
+                            </li>
+                            <li><strong>Rollback cost:</strong> 4,000 AED in transition investment lost</li>
+                            <li><strong>Assessment timeline:</strong> Month 2 decision point - continue or rollback</li>
+                        </ul>
+                        <p style="margin-top: 0.75rem;"><strong>Low risk:</strong> Multiple controls prevent catastrophic failure. Most likely outcome: minor adjustments (extend Saiful, hire one person) not full rollback.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Q7: What if the AI tools stop working or we lose access to them?</div>
+                    <div class="faq-answer">
+                        <strong>Answer:</strong> AI dependency is diversified and replaceable:
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li><strong>Multiple tools:</strong> Claude, Cursor AI, Figma AI - not dependent on single vendor</li>
+                            <li><strong>Tool alternatives exist:</strong> If Cursor fails, alternatives available. If Claude unavailable, other AI assistants work</li>
+                            <li><strong>Core skills remain:</strong> Team can still develop/design without AI, just slower (revert to normal timelines)</li>
+                            <li><strong>Cost:</strong> 400 AED/month total - minimal investment, easily absorbed if lost</li>
+                            <li><strong>Worst case:</strong> Lose all AI tools → productivity drops 30% → team works at current pace → still lean enough vs old structure</li>
+                        </ul>
+                        <p style="margin-top: 0.75rem;"><strong>Reality:</strong> AI tools market is growing, not shrinking. More likely we get BETTER tools, not lose access.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="background: linear-gradient(135deg, #9354FF 0%, #7030CC 100%); border-top: 2px solid #9354FF; padding: 2rem; margin-top: 3rem; color: white;">
+        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+            <p style="margin-bottom: 0.5rem; font-weight: 500;">Presented by: Mubeena, Web Team Project Manager | NEXA</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize charts
+        window.addEventListener('load', function() {
+            const chartColors = {
+                primary: '#9354FF',
+                secondary: '#E9DDFF',
+                tertiary: '#7030CC',
+                danger: '#fca5a5'
+            };
+
+            // Workload Distribution Pie Chart
+            const workloadCtx = document.getElementById('workloadChart').getContext('2d');
+            new Chart(workloadCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Landing Pages & Maintenance (40%)', 'Ongoing Projects (45%)', 'Integrations (15%)'],
+                    datasets: [{
+                        data: [40, 45, 15],
+                        backgroundColor: [chartColors.primary, chartColors.secondary, chartColors.tertiary],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { family: 'Poppins', size: 11 },
+                                padding: 15
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Cost Comparison Bar Chart
+            const costComparisonCtx = document.getElementById('costComparisonChart').getContext('2d');
+            new Chart(costComparisonCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Current', 'Proposed'],
+                    datasets: [{
+                        label: 'Monthly Cost (AED)',
+                        data: [37989, 20730],
+                        backgroundColor: [chartColors.danger, chartColors.primary],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                font: { family: 'Poppins' },
+                                callback: function(value) {
+                                    return value.toLocaleString() + ' AED';
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: { family: 'Poppins', size: 12, weight: '600' }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Cost Breakdown Pie Chart
+            const costBreakdownCtx = document.getElementById('costBreakdownChart').getContext('2d');
+            new Chart(costBreakdownCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Fixed Costs (16,230 AED)', 'Variable Costs (4,500-5,000 AED)'],
+                    datasets: [{
+                        data: [16230, 4500],
+                        backgroundColor: [chartColors.primary, chartColors.secondary],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { family: 'Poppins', size: 11 },
+                                padding: 15
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Team Size Chart
+            const teamSizeCtx = document.getElementById('teamSizeChart').getContext('2d');
+            new Chart(teamSizeCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Current Team', 'Core Team', 'Project-Based'],
+                    datasets: [{
+                        label: 'People Count',
+                        data: [7, 4, 2],
+                        backgroundColor: [chartColors.danger, chartColors.primary, chartColors.secondary],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                font: { family: 'Poppins' },
+                                stepSize: 1
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: { family: 'Poppins', size: 11 }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            
+            event.target.classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
